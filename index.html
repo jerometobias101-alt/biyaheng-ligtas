@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biyaheng Ligtas: Common Carrier & APBR</title>
+    <style>
+        :root {
+            --primary: #0038a8;
+            --secondary: #ce1126;
+            --accent: #f9d71c;
+            --bg: #f4f7f6;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #app-container {
+            background: white;
+            width: 95%;
+            max-width: 700px;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .screen { display: none; animation: slideIn 0.4s ease-out; }
+        .active { display: block; }
+
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        h1, h2 { color: var(--primary); margin-top: 0; }
+        p { line-height: 1.6; }
+        
+        input[type="text"] {
+            padding: 15px;
+            width: 80%;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #002a7a; transform: scale(1.02); }
+
+        .progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-top: 4px solid var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover { border-color: var(--primary); background: #f0f4ff; }
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; }
+        .wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; }
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.85rem; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: var(--primary); color: white; }
+
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <div class="progress-bar"><div class="progress-fill" id="p-fill"></div></div>
+
+    <div id="screen-1" class="screen active">
+        <h1>✈️ Biyaheng Ligtas</h1>
+        <p>A 15-minute masterclass for Filipino college students on <b>Common Carrier Law</b> and the <b>Air Passenger Bill of Rights (APBR)</b>.</p>
+        <p>Before we take off, please enter your name:</p>
+        <input type="text" id="student-name" placeholder="Full Name" required>
+        <br>
+        <button onclick="startApp()">Enter Classroom</button>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <h2>Legal Concept of a Carrier</h2>
+        <p>A <b>Common Carrier</b> transports people or goods for compensation as a public service. They are bound by <b>Extraordinary Diligence</b> (Art. 1733, Civil Code).</p>
+        <div class="info-grid">
+            <div class="info-card">
+                <b>Classifications:</b><br>
+                • Land (Bus, Jeepney)<br>
+                • Water (Ships, Beach Resort Boats)<br>
+                • Air (Airlines)
+            </div>
+            <div class="info-card">
+                <b>Liability:</b><br>
+                Carriers are liable for acts of employees (even if unauthorized) and other passengers if they failed to prevent it.
+            </div>
+        </div>
+        <p><i>Note: Resort operators providing boat trips are also Common Carriers.</i></p>
+        <button onclick="nextScreen(3)">Next: Exemptions</button>
+    </div>
+
+    <div id="screen-3" class="screen">
+        <h2>Liability & Exemptions</h2>
+        <p>Common Carriers are <b>presumed negligent</b> if an injury occurs. To escape liability, they must prove the cause was a <b>Fortuitous Event</b>:</p>
+        <div class="info-card" style="text-align: left;">
+            1. <b>Natural Disaster:</b> Typhoon, Flood, Earthquake.<br>
+            2. <b>Public Enemy:</b> Acts of war or piracy.<br>
+            3. <b>Government Order:</b> Court orders or legal seizures.<br>
+            4. <b>Owner's Fault:</b> If the passenger caused the damage themselves.
+        </div>
+        <button onclick="nextScreen(4)">Next: Air Passenger Rights</button>
+    </div>
+
+    <div id="screen-4" class="screen">
+        <h2>The Air Passenger Bill of Rights</h2>
+        <p>Governed by <b>Joint Administrative Order No. 1</b>. Every passenger has 3 main rights:</p>
+        <div class="info-grid">
+            <div class="info-card"><b>1. Right to Information</b><br>Clear advertising, no hidden fees, and prompt delay updates.</div>
+            <div class="info-card"><b>2. Right to Full Service</b><br>Right to check-in, board, and reach your destination safely.</div>
+        </div>
+        <div class="info-card"><b>3. Right to Compensation</b><br>Refunds, rebooking, meals, or cash for disruptions.</div>
+        <button onclick="nextScreen(5)">Next: Delays & Overbooking</button>
+    </div>
+
+    <div id="screen-5" class="screen">
+        <h2>Disruptions & Compensation</h2>
+        <table>
+            <tr><th>Situation</th><th>Requirement / Compensation</th></tr>
+            <tr><td><b>Terminal Delay (3hrs)</b></td><td>Free meals, Wi-Fi, phone calls, rebooking.</td></tr>
+            <tr><td><b>Tarmac Delay (2hrs)</b></td><td>Sufficient food and water on board.</td></tr>
+            <tr><td><b>Overbooking</b></td><td>Ask for volunteers; if bumped: Refund + 25% ticket value.</td></tr>
+            <tr><td><b>Lost Baggage</b></td><td>₱2,000 compensation for every 24hrs of delay.</td></tr>
+            <tr><td><b>Injury/Death</b></td><td>Governed by Montreal/Warsaw Conventions (Immediate payment).</td></tr>
+        </table>
+        <p><small>Check-in Deadline: At least 1 hour before Departure (ETD).</small></p>
+        <button onclick="nextScreen(6)">Start Interactive Quiz</button>
+    </div>
+
+    <div id="screen-6" class="screen">
+        <h2 id="q-title">Knowledge Check</h2>
+        <p id="q-text">Loading question...</p>
+        <div id="q-options"></div>
+    </div>
+
+    <div id="screen-7" class="screen">
+        <h1>✈️ Flight Completed!</h1>
+        <p>Well done, <b id="final-name"></b>!</p>
+        <div style="border: 4px double var(--primary); padding: 20px; border-radius: 15px; background: #fff;">
+            <p>You have mastered the essentials of:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>Extraordinary Diligence of Carriers</li>
+                <li>The Beach Resort Rule</li>
+                <li>Terminal vs. Tarmac Delays</li>
+                <li>Overbooking & Baggage Rights</li>
+            </ul>
+            <h3 style="color: var(--secondary);">CERTIFIED PASSENGER ADVOCATE</h3>
+        </div>
+        <p>Safe travels!</p>
+        <button onclick="location.reload()">Review Again</button>
+    </div>
+</div>
+
+<script>
+    let studentName = "";
+    let currentQ = 0;
+
+    const questions = [
+        {
+            q: "A bus driver is negligent and causes an accident. Who is liable for passenger injuries?",
+            o: ["Only the driver", "The bus company/carrier", "Neither, if it was an accident"],
+            a: 1
+        },
+        {
+            q: "How many hours of terminal delay entitle you to free meals and phone calls?",
+            o: ["1 Hour", "3 Hours", "5 Hours"],
+            a: 1
+        },
+        {
+            q: "How much is the daily compensation for delayed checked baggage?",
+            o: ["₱500", "₱1,000", "₱2,000"],
+            a: 2
+        }
+    ];
+
+    function startApp() {
+        studentName = document.getElementById('student-name').value;
+        if (!studentName) return alert("Please enter your name!");
+        nextScreen(2);
+    }
+
+    function nextScreen(num) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-' + num).classList.add('active');
+        document.getElementById('p-fill').style.width = (num * 14.2) + "%";
+        
+        if (num === 6) loadQuestion();
+        if (num === 7) document.getElementById('final-name').innerText = studentName;
+    }
+
+    function loadQuestion() {
+        if (currentQ >= questions.length) return nextScreen(7);
+        const data = questions[currentQ];
+        document.getElementById('q-text').innerText = data.q;
+        let html = "";
+        data.o.forEach((opt, i) => {
+            html += `<button class="quiz-option" onclick="handleAnswer(${i})">${opt}</button>`;
+        });
+        document.getElementById('q-options').innerHTML = html;
+    }
+
+    function handleAnswer(idx) {
+        const btns = document.querySelectorAll('.quiz-option');
+        if (idx === questions[currentQ].a) {
+            btns[idx].classList.add('correct');
+            setTimeout(() => { currentQ++; loadQuestion(); }, 1000);
+        } else {
+            btns[idx].classList.add('wrong');
+            alert("Incorrect. Review the APBR rules!");
+        }
+    }
+</script>
+
+</body>
+</html>
